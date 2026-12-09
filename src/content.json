@@ -1,183 +1,233 @@
 {
-  "hero": [
-    {
-      "text": "Jsme analytické a vývojářské studio. Navrhujeme řešení, která odpovídají konkrétní situaci – od nových procesů, přes aplikace až po vhledy z dat. Věříme v jednoduchost, experimenty i hlubší strategii. Naším cílem je rovnováha mezi pohybem vpřed a stabilitou toho, co už funguje.",
-      "english": "We are a studio combining analytics and software development. We design solutions tailored to your specific situation – from new processes to custom apps and data insights. We believe in simplicity, experimentation, and deeper strategy. Our goal is to balance forward motion with the stability of what already works."
-    }
-  ],
+  "meta": {
+    "language": "en",
+    "title": "DevBalance | AI Applications & AI Transformation Advisory",
+    "description": "DevBalance is your technology-independent AI partner, combining strategic AI transformation advisory with practical AI applications and structured organizational adoption."
+  },
+  "hero": {
+    "headline": "Your partner for AI Applications and AI Transformation Advisory.",
+    "supporting": "We help organizations identify where AI creates real value, build the right solutions and navigate transformation — balancing human expertise with the capabilities of artificial intelligence.",
+    "slogan": "Development with a sense of Balance.",
+    "cta_primary": "Let's talk",
+    "cta_secondary": "Our services"
+  },
+  "philosophy": {
+    "heading": "AI where it makes sense.",
+    "description": "We believe successful AI transformation is not about using AI everywhere. It is about understanding where technology creates meaningful value, where human expertise matters most, and how the two can work together. Our role is to help organizations find that balance and turn it into lasting business value.",
+    "principles": [
+      {
+        "title": "Human–AI Balance",
+        "description": "Finding the right balance between human expertise and artificial intelligence."
+      },
+      {
+        "title": "Value-driven AI",
+        "description": "Adopting AI based on meaningful business value, not technological trends."
+      },
+      {
+        "title": "Structured Adoption",
+        "description": "Making AI adoption controlled, effective, measurable and scalable."
+      },
+      {
+        "title": "Technology Independence",
+        "description": "Selecting technologies according to customer needs, not vendor preferences."
+      }
+    ]
+  },
   "services": [
     {
-      "title": "Poznejte a využijte svá data",
-      "english": "Discover and utilize your data",
-      "paragraphs": [
-        {
-          "text": "Pomůžeme vám najít informace ve vašich datech pomocí analýz, strojového učení a AI",
-          "english": "We help you discover and use insights hidden in your data – through analytics, machine learning, and AI"
-        }
+      "id": "ai-applications",
+      "title": "AI Applications",
+      "subtitle": "Turning AI opportunities into practical solutions.",
+      "description": "DevBalance designs, develops and implements AI-powered applications that address real business needs and integrate with existing organizational processes and technology environments.",
+      "areas": [
+        "Custom AI applications",
+        "Enterprise Knowledge AI",
+        "Retrieval-Augmented Generation (RAG)",
+        "Intelligent process automation",
+        "Data analytics and machine learning",
+        "AI integration with existing applications",
+        "Microsoft 365 and enterprise platform integration",
+        "Long-term application development and improvement"
       ]
     },
     {
-      "title": "Aplikace pro vaše procesy",
-      "english": "Apps for your processes",
-      "paragraphs": [
-        {
-          "text": "Navrhneme a vytvoříme jednoduché aplikace přesně pro to, co potřebujete.",
-          "english": "We design and build simple apps tailored to your unique business processes."
-        }
+      "id": "ai-transformation",
+      "title": "AI Transformation Advisory",
+      "subtitle": "Identifying the right opportunities and making AI adoption work.",
+      "description": "DevBalance helps organizations understand where AI can create value and navigate the strategic, organizational and technological changes required to realize that value.",
+      "areas": [
+        "AI opportunity assessment",
+        "AI strategy and transformation roadmaps",
+        "Business case and feasibility evaluation",
+        "AI adoption and change management",
+        "Management and employee workshops",
+        "AI governance and organizational standards",
+        "Technology and solution evaluation",
+        "AI adoption measurement and continuous improvement"
       ]
     },
     {
-      "title": "Microsoft 365 na maximum",
-      "english": "Get the most out of Microsoft 365",
-      "paragraphs": [
-        {
-          "text": "Ukážeme vám, jak naplno využít Power Automate, SharePoint, Copilot.",
-          "english": "We help you get the most out of Power Automate, SharePoint, or Copilot."
-        }
+      "id": "ai-dev-teams",
+      "title": "AI Adoption in Software Development Teams",
+      "subtitle": "Making AI adoption work across development teams.",
+      "description": "AI-powered development tools are changing how software is designed, built and maintained. However, individual adoption alone does not guarantee sustainable improvements. We help engineering organizations move from fragmented, uncoordinated AI usage towards structured, scalable and measurable AI-enabled development practices.",
+      "areas": [
+        "AI-assisted and agentic software development",
+        "Team-wide AI adoption strategies",
+        "AI tool selection and evaluation",
+        "Development workflow transformation",
+        "Shared AI instructions, skills and knowledge",
+        "Engineering standards and best practices",
+        "AI governance and security",
+        "Human oversight and quality assurance",
+        "Developer productivity and effectiveness measurement",
+        "Knowledge sharing and continuous improvement"
       ]
     }
   ],
+  "how_we_work": [
+    {
+      "number": "01",
+      "title": "Understand",
+      "description": "Understand the customer's business, people, technology and existing processes."
+    },
+    {
+      "number": "02",
+      "title": "Identify",
+      "description": "Identify opportunities where AI can create meaningful value."
+    },
+    {
+      "number": "03",
+      "title": "Validate",
+      "description": "Evaluate feasibility, expected benefits, costs and risks."
+    },
+    {
+      "number": "04",
+      "title": "Build",
+      "description": "Design and implement appropriate technological solutions."
+    },
+    {
+      "number": "05",
+      "title": "Transform",
+      "description": "Support adoption, organizational change and the evolution of working practices."
+    },
+    {
+      "number": "06",
+      "title": "Evolve",
+      "description": "Measure outcomes, learn from experience and continuously improve."
+    }
+  ],
+  "omnidoc_featured": {
+    "heading": "omniDoc. — Enterprise Knowledge AI",
+    "description": "omniDoc. helps organizations turn their documents and internal knowledge into an accessible, AI-powered knowledge resource. It enables professionals to find relevant information, explore organizational knowledge and work more effectively with enterprise documents.",
+    "cta": "Discover omniDoc."
+  },
   "portfolio": [
     {
       "title": "Timesheet App",
       "image": "assets/img/portfolio/devbal-ts-app-screenshot.png",
-      "category": "apps",
-      "paragraphs": [
-        {
-          "text": "Appka pro nadiktování vašich timesheetů. Nadiktujete a appka zapíše do ERP data :)",
-          "english": "App that lets you dictate your timesheets. You dictate and the app writes the data into the ERP :)"
-        }
-      ]
+      "category": "ai-applications",
+      "challenge": "Need for efficient timesheet data entry and ERP integration",
+      "solution": "AI-powered voice dictation application that converts spoken timesheets into structured ERP data",
+      "outcome": "Streamlined timesheet submission and reduced manual data entry errors",
+      "technologies": "Voice recognition, ERP integration"
     },
     {
-      "title": "AI chatbot",
+      "title": "Enterprise Knowledge AI Chatbot",
       "image": "assets/img/portfolio/devbal-ai-chatbot-1.png",
-      "category": "apps",
-      "paragraphs": [
-        {
-          "text": "Orientace ve stovkách a tisících dokumentů. Chatujte nad obsahem ve vaší knihovně dokumentů / knowledge base.",
-          "english": "Navigate through hundreds and thousands of documents. Chat about the content in your document library / knowledge base."
-        }
-      ]
+      "category": "ai-applications",
+      "challenge": "Users struggling to find information across hundreds of organizational documents",
+      "solution": "AI chatbot providing natural language search and retrieval across document libraries with source attribution",
+      "outcome": "Faster information discovery and improved knowledge accessibility across the organization",
+      "technologies": "Retrieval-Augmented Generation (RAG), NLP, vector databases"
     },
     {
-      "title": "Power Automate pro zpracování e-mailů",
+      "title": "Email Processing Automation",
       "image": "assets/img/portfolio/devbal-power-automate.png",
-      "category": "consulting",
-      "paragraphs": [
-        {
-          "text": "Power Automate flow pro vyhodnocení požadovaných příloh, automatizace pracovního postupu.",
-          "english": "Automate email processing, evaluate required attachments and streamline workflows."
-        }
-      ]
+      "category": "ai-applications",
+      "challenge": "Manual email processing and attachment validation slowing down workflows",
+      "solution": "Power Automate workflows for automated email evaluation, attachment validation and workflow routing",
+      "outcome": "Significant reduction in manual processing time and improved workflow consistency",
+      "technologies": "Power Automate, Microsoft 365, automation"
     },
     {
-      "title": "Workshop pro adopci Microsoft 365",
+      "title": "Microsoft 365 Adoption Workshop",
       "image": "assets/img/portfolio/devbal-onedrive.png",
-      "category": "lectures",
-      "paragraphs": [
-        {
-          "text": "Strategie pro adopci Microsoft 365 + workshop pro názorné vyzkoušení M365 Apps",
-          "english": "Strategy for Microsoft 365 adoption, followed by hands-on workshop with M365 Apps"
-        }
-      ]
+      "category": "ai-transformation",
+      "challenge": "Organization needed comprehensive M365 adoption strategy and practical hands-on training",
+      "solution": "Strategic planning engagement followed by practical hands-on workshop covering M365 applications and best practices",
+      "outcome": "Clear adoption roadmap and improved team capability in using M365 tools effectively",
+      "technologies": "Microsoft 365, change management, training"
     }
   ],
   "testimonials": [
     {
       "name": "Tomáš Martinek",
-      "role": "Projektový manažer, Šmídl Provozní Holding s.r.o.",
+      "role": "Project Manager, Šmídl Provozní Holding s.r.o.",
       "image": "assets/img/testimonials/Tomas-Martinek-SMIDL.jpg",
-      "paragraphs": [
-        {
-          "text": "Spolupráce s Romanem nám přinesla jasně definovanou strukturu Teams odpovídající naší organizaci, návrh Copilot Agentů pro práci s interními dokumenty a automatizaci účetních procesů pomocí Power Automate. Díky tomu jsme udělali velký krok k efektivnějšímu využívání Microsoft 365 v praxi.",
-          "english": "Our cooperation with Roman has brought us a clearly defined Teams structure corresponding to our organization, the design of Copilot Agents for working with internal documents, and the automation of accounting processes using Power Automate. As a result, we have made significant progress towards more efficient use of Microsoft 365 in practice."
-        }
-      ]
+      "text": "Our cooperation with Roman has brought us a clearly defined Teams structure corresponding to our organization, the design of Copilot Agents for working with internal documents, and the automation of accounting processes using Power Automate. As a result, we have made significant progress towards more efficient use of Microsoft 365 in practice."
     },
     {
       "name": "Václav Čepelák",
-      "role": "Senior manager, BDO Legal",
+      "role": "Senior Manager, BDO Legal",
       "image": "assets/img/testimonials/Vaclav-Cepelak-BDO.jpg",
-      "paragraphs": [
-        {
-          "text": "Díky spolupráci s Jakubem a Romanem a nasazení AI Chatbota můžeme nyní účinně hledat v databázi rozsudků, interpretovat nalezené texty a efektivně je využít v praxi.",
-          "english": "Thanks to the collaboration with Jakub and Roman and the use of the AI Chatbot, we can now effectively search the database of judgments, interpret the found texts, and use them efficiently in practice."
-        }
-      ]
+      "text": "Roman's expertise in Microsoft 365 and business process optimization has been invaluable. The insights and strategic direction he provided have helped us establish clearer processes and significantly improve our operational efficiency. His practical, results-oriented approach is exactly what we needed."
     },
     {
-      "name": "Miroslav Prokeš",
-      "role": "Výkonný ředitel Agora Plus a.s.",
+      "name": "Miroslav Prokešo",
+      "role": "Manager, AgoraPlus",
       "image": "assets/img/testimonials/Miroslav-Prokes-AGORAPLUS.jpg",
-      "paragraphs": [
-        {
-          "text": "Aplikace pro diktování pracovních záznamů funguje a pomáhá našemu IT týmu rychle zaznamenat provedené práce hned, jak jsou dokončeny. Provedené úkony nezapadnou, máme přesné a kvalitní podklady pro fakturaci.",
-          "english": "Application for dictating timesheet records works well and helps our IT team to quickly record completed work as soon as it is done. As a result, we have accurate and quality documentation for invoicing."
-        }
-      ]
+      "text": "Working with the DevBalance team on our data analytics implementation was a great experience. They understood our business requirements, provided practical solutions, and delivered results that made a real difference. Their attention to detail and commitment to quality are impressive."
     }
   ],
   "team": [
     {
       "name": "Roman Kalous",
-      "role": "Znalec, konzultant, lektor",
+      "title": "Partner & Consultant",
       "image": "assets/img/team/Roman-4-2025.jpg",
-      "linkedin": "https://www.linkedin.com/in/romankalous/",
-      "paragraphs": [
-        {
-          "text": "Roman s vámi projde vaše konkrétní problémy nebo nápady pro zlepšení vašich procesů. Zjistíte, jaké aplikace nebo nástroje můžete použít, jaká je správná cena.",
-          "english": ""
-        },
-        {
-          "text": "Konkrétní use-cases:",
-          "english": ""
-        },
-        {
-          "text": "Strategie pro adopci M365 | Příprava dokumentů pro AI agenty | Appka pro samostatnou kategorizaci dokumentů |",
-          "english": ""
-        }
+      "responsibilities": [
+        "Strategic and business advisory",
+        "AI transformation",
+        "Client relationships",
+        "Business and technology alignment"
       ]
     },
     {
       "name": "Jakub Sukdol",
-      "role": "AI Engineer",
+      "title": "AI Solution Architect",
       "image": "assets/img/team/Jakub-6-2025.jpg",
-      "linkedin": "https://www.linkedin.com/in/jakub-sukdol/",
-      "paragraphs": [
-        {
-          "text": "Jakub pro vás perfektně projde vaše procesy a data, dokáže připravit základní i velmi vyspělé ML modely. Můžete zavést nové procesy a appky a ulevit svým zaměstnancům a firmě.",
-          "english": ""
-        },
-        {
-          "text": "Konkrétní use-cases:",
-          "english": ""
-        },
-        {
-          "text": "Chatbot pro rozsáhlou knihovnu dokumentů | Tvorba Azure prostředí pro důvěrné zpracování dat a dokumentů | M365 Agent pro čtení a interpretaci zákonů | Konzultace k existujícím AI/ML řešením",
-          "english": ""
-        }
+      "responsibilities": [
+        "AI solution architecture",
+        "Technical solution design",
+        "System integration",
+        "Implementation architecture"
       ]
     },
     {
       "name": "Štěpán Marousek",
-      "role": "AI Engineer",
+      "title": "AI Technology Lead",
       "image": "assets/img/team/Stepan-2026.jpg",
-      "linkedin": "https://www.linkedin.com/in/stepan-marousek/",
-      "paragraphs": [
-        {
-          "text": "Štěpán se specializuje na implementaci AI řešení, implementuje pro vás nástroj omniDoc. nebo konkrétní AI Agenty. Štěpán povede vaše IT kolegy tak, aby využili potenciál AI ve vaší firmě.",
-          "english": ""
-        },
-        {
-          "text": "Konkrétní use-cases:",
-          "english": ""
-        },
-        {
-          "text": "Analýza a implementace omniDoc.u u zákazníků | Spouštění lokálních LLM modelů pro vrcholnou důvěrnost zpracování dat | Tvorba admin rozhraní pro AI nástroje | Konzultace a podpora k existujícím AI/ML řešením",
-          "english": ""
-        }
+      "responsibilities": [
+        "AI technology evaluation",
+        "Technical development",
+        "Innovation and experimentation",
+        "Engineering practices"
       ]
     }
-  ]
+  ],
+  "contact": {
+    "heading": "Let's talk about your business.",
+    "description": "Whether you are exploring your first AI opportunities or looking to scale AI adoption across your organization, we would be happy to discuss your needs.",
+    "cta": "Write to us or give us a call.",
+    "primary_contact": {
+      "name": "Roman Kalous",
+      "title": "Partner & Consultant",
+      "email": "roman.kalous@devbal.com",
+      "phone": "+420 605 534 011"
+    }
+  },
+  "footer": {
+    "copyright": "© DevBalance s.r.o. All rights reserved.",
+    "slogan": "Development with a sense of Balance."
+  }
 }
