@@ -185,8 +185,13 @@ footer a:hover {
   top: 16px;
 }
 .hero {
+  min-height: calc(100svh - 90px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding-top: 64px;
+  padding-top: 48px;
   padding-bottom: 48px;
 }
 .product-pill {
@@ -303,26 +308,10 @@ footer a:hover {
   gap: 12px;
   align-items: center;
 }
-.icon-button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 9999px;
-  background: white;
-}
-.icon-button:hover {
-  background: #ffe3c7;
-}
-.screenshot-button {
-  width: 100%;
-  display: block;
-  background: #fff;
-}
-.screenshot-button img {
+.product-screenshot {
   width: 100%;
   height: auto;
-  aspect-ratio: 2557/1340;
+  aspect-ratio: 2466/1353;
   object-fit: contain;
   animation: appear 0.5s var(--curve);
 }
@@ -365,7 +354,7 @@ footer a:hover {
 }
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
   margin-top: 48px;
 }
@@ -392,35 +381,6 @@ footer a:hover {
   line-height: 1.7;
   color: var(--muted);
   margin-top: 12px;
-}
-.philosophy {
-  padding-block: 96px;
-  background: #181818;
-  color: #fff;
-}
-.philosophy .eyebrow {
-  color: #ffae67;
-}
-.tagline {
-  max-width: 680px;
-}
-.word {
-  opacity: 0.3;
-  transition: opacity 0.7s var(--curve);
-}
-.word.visible {
-  opacity: 1;
-}
-.philosophy-copy {
-  margin-top: 48px;
-  max-width: 800px;
-  margin-left: auto;
-}
-.philosophy .copy {
-  color: #ededed;
-}
-.philosophy .english {
-  color: #bcbcbc;
 }
 .filters {
   display: flex;
@@ -597,32 +557,6 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--muted);
 }
-.image-dialog {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  width: 96vw;
-  max-width: 1600px;
-  max-height: 96vh;
-  padding: 16px;
-  border: 1px solid #ddd;
-  border-radius: 16px;
-  background: #fff;
-}
-.image-dialog::backdrop {
-  background: #181818dd;
-  backdrop-filter: blur(8px);
-}
-.image-dialog img {
-  width: 100%;
-  max-height: 80vh;
-  object-fit: contain;
-}
-.close-dialog {
-  margin-left: auto;
-  margin-bottom: 12px;
-  background: #eee;
-}
 .mobile-nav {
   position: fixed;
   inset: 88px 0 0;
@@ -732,7 +666,8 @@ footer {
     transform: translateY(-5px) rotate(-45deg);
   }
   .hero {
-    padding-top: 48px;
+    min-height: calc(100svh - 70px);
+    padding-top: 40px;
     padding-bottom: 40px;
   }
   .product-pill {
@@ -823,12 +758,6 @@ footer {
   .service > svg {
     margin-bottom: 24px;
   }
-  .philosophy {
-    padding-block: 64px;
-  }
-  .philosophy-copy {
-    margin-top: 32px;
-  }
   .project-image img {
     height: 240px;
   }
@@ -850,10 +779,6 @@ footer {
     flex-direction: column;
     gap: 8px;
   }
-  .image-dialog {
-    width: 100vw;
-    padding: 8px;
-  }
   .product-stage {
     border-radius: 8px;
   }
@@ -868,14 +793,8 @@ footer {
     animation: none !important;
     transition: none !important;
   }
-  .word {
-    opacity: 1;
-  }
 }
 /* Keep reveal text readable even before animation; motion never hides content. */
-.word {
-  opacity: 0.65;
-}
 .reveal {
   transform: translateY(32px);
   transition: transform 0.7s var(--curve);
@@ -884,9 +803,6 @@ footer {
   transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .word {
-    opacity: 1;
-  }
   .reveal {
     transform: none;
   }
@@ -906,4 +822,42 @@ footer {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.service-benefits {
+  margin-top: 24px;
+  padding-left: 24px;
+  list-style: disc;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.service-benefits li + li {
+  margin-top: 16px;
+}
+.product-caption {
+  margin-top: 16px;
+  color: var(--muted);
+}
+.contact-intro {
+  max-width: 680px;
+  margin: 24px auto;
+}
+.contact-details {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.contact-details > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.contact-details a {
+  overflow-wrap: anywhere;
+}
+.product-section {
+  padding-top: 80px;
 }

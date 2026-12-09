@@ -4,7 +4,11 @@ React + Vite + Tailwind migration on `dev`. No deployment has been performed.
 
 Run `npm ci`, `npm run dev` (Node 22). Build with `npm run build`; preview with `npm run preview`. With preview running, run `npm test` for desktop/mobile Playwright and axe accessibility checks (installed Chrome required).
 
-Original homepage content is preserved in `src/content.json`, extracted from `src/original-home.html`. Existing product and guide pages remain at their original URLs through `public/`. The new homepage does not load Bootstrap or the old JavaScript.
+English homepage copy lives in `src/content.json` and `src/main.jsx`. The original bilingual homepage remains archived in `src/original-home.html`; do not run the old extraction script against the new content. The homepage retains the `dev` design, with three service pillars and the product gallery below client testimonials.
+
+Product and guide pages are served from `public/`; root HTML copies are kept in sync for legacy hosting. The former Czech guide URL redirects to the English guide. The homepage does not load Bootstrap or the old JavaScript.
+
+The product gallery uses supplied English application screenshots, selected manually with the three tabs. Contact details are encoded and revealed on request, which deters basic scraping only and does not provide secrecy or protection against browser automation. No contact backend was added.
 
 ## GitHub Pages
 

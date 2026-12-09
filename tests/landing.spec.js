@@ -2,26 +2,21 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 const content = JSON.parse(fs.readFileSync("src/content.json", "utf8"));
-test("content, links, layout, accessibility, screenshots", async ({
-  page,
-}, info) => {
+test("content, links, layout, accessibility", async ({ page }, info) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator("h1")).toContainText("Vývoj s citem");
+  await expect(page.locator("h1")).toContainText("Your partner");
   await expect(page.locator("#home a")).toHaveCount(1);
-  await expect(page.locator("#home a")).toContainText("Meet omniDoc");
+  await expect(page.locator("#home a")).toContainText("Let's Talk");
   await expect(page.locator("header .sales")).toHaveAttribute(
     "href",
-    "mailto:support@devbal.com?subject=Sales%20demand",
+    "#contact",
   );
   await expect(
-    page.getByRole("link", { name: "Request DEMO", exact: true }).first(),
-  ).toHaveAttribute(
-    "href",
-    "mailto:support@devbal.com?subject=omniDoc%20Demo%20Request",
-  );
+    page.getByRole("link", { name: "Request a demo", exact: true }).first(),
+  ).toHaveAttribute("href", "#contact");
   await expect(
     page.getByRole("link", { name: "omnidoc.devbal.com", exact: true }),
   ).toHaveAttribute("href", "https://omnidoc.devbal.com");
@@ -38,7 +33,6 @@ test("content, links, layout, accessibility, screenshots", async ({
   ).toBe(true);
   const sales = await page.locator("header .sales").boundingBox();
   expect(sales.y + sales.height).toBeLessThan(info.project.use.viewport.height);
-  await page.screenshot({ path: `test-results/${info.project.name}-hero.png` });
   await page.locator("#contact").scrollIntoViewIfNeeded();
   await page.locator("#home").scrollIntoViewIfNeeded();
   const audit = await new AxeBuilder({ page })
@@ -57,10 +51,6 @@ test("content, links, layout, accessibility, screenshots", async ({
       .toBe(true);
   }
   await page.locator("#home").scrollIntoViewIfNeeded();
-  await page.screenshot({
-    path: `test-results/${info.project.name}-full.png`,
-    fullPage: true,
-  });
   expect(errors).toEqual([]);
   for (const route of [
     "/omniDoc.html",
@@ -70,38 +60,21 @@ test("content, links, layout, accessibility, screenshots", async ({
   ])
     expect((await page.request.get(route)).ok()).toBe(true);
 });
-test("gallery, filtering, keyboard, reduced motion and responsive widths", async ({
+test("gallery, keyboard, reduced motion and responsive widths", async ({
   page,
 }, info) => {
   await page.goto("/");
   for (const [name, file] of [
-    ["Odpovědi se zdroji", "answers"],
-    ["Hledání v dokumentech", "search"],
-    ["Pracovní prostor", "workspace"],
+    ["Answer with sources", "answers"],
+    ["Document search", "search"],
+    ["Your workspace", "workspace"],
   ]) {
     await page.getByRole("button", { name: new RegExp(name) }).click();
-    await expect(page.locator(".screenshot-button img")).toHaveAttribute(
+    await expect(page.locator(".product-screenshot")).toHaveAttribute(
       "src",
-      `/screenshots/${file}.png`,
+      `/screenshots/${file}-en.png`,
     );
   }
-  await page
-    .getByRole("button", { name: "Enlarge product screenshot", exact: true })
-    .click();
-  await expect(page.locator("dialog")).toBeVisible();
-  expect(
-    (
-      await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-        .analyze()
-    ).violations,
-  ).toEqual([]);
-  await page.keyboard.press("Escape");
-  await expect(page.locator("dialog")).not.toBeVisible();
-  await page.getByRole("button", { name: "Consulting", exact: true }).click();
-  await expect(page.locator(".project")).toHaveCount(1);
-  await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(page.locator(".project")).toHaveCount(4);
   if (info.project.name === "mobile") {
     await page.getByRole("button", { name: "Open navigation" }).click();
     await expect(page.locator("#mobile-nav")).toBeVisible();
@@ -119,12 +92,6 @@ test("gallery, filtering, keyboard, reduced motion and responsive widths", async
     await expect(page.locator("#mobile-nav")).toHaveCount(0);
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
-  expect(
-    await page
-      .locator(".word")
-      .first()
-      .evaluate((el) => getComputedStyle(el).opacity),
-  ).toBe("1");
   for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     expect(

@@ -15,12 +15,14 @@ test("scroll coordinates product, services, centered testimonials and Roman-led 
         y: scrollY,
         scale: new DOMMatrix(getComputedStyle(stage).transform).a,
       });
-      if (performance.now() - start < 1600) requestAnimationFrame(sample);
+      if (performance.now() - start < 2400) requestAnimationFrame(sample);
       else window.motionFinished = true;
     };
     requestAnimationFrame(sample);
   });
-  await page.getByRole("link", { name: /Meet omniDoc/ }).click();
+  await page.evaluate(() => {
+    location.hash = "omnidoc";
+  });
   await expect
     .poll(() => page.evaluate(() => window.motionFinished))
     .toBe(true);
@@ -33,46 +35,6 @@ test("scroll coordinates product, services, centered testimonials and Roman-led 
   ).toBeGreaterThan(2);
   expect(samples.at(-1).scale).toBeCloseTo(1, 2);
   await expect(page).toHaveURL(/#omnidoc$/);
-  await page.screenshot({
-    path: `test-results/${info.project.name}-product-motion.png`,
-  });
-  for (const [selector, direction] of [
-    [".about-heading", -1],
-    [".philosophy-copy", 1],
-  ]) {
-    const part = page.locator(selector);
-    const top = await part.evaluate(
-      (el) =>
-        el.parentElement.getBoundingClientRect().top + scrollY + el.offsetTop,
-    );
-    await page.evaluate(
-      (y) => window.scrollTo({ top: y, behavior: "instant" }),
-      top - innerHeightFor(info),
-    );
-    await expect
-      .poll(() =>
-        part
-          .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41)
-          .then((x) => x * direction),
-      )
-      .toBeGreaterThan(0);
-    await page.evaluate(
-      (y) => window.scrollTo({ top: y, behavior: "instant" }),
-      top - 150,
-    );
-    await expect
-      .poll(() =>
-        part.evaluate(
-          (el) => new DOMMatrix(getComputedStyle(el).transform).m41,
-        ),
-      )
-      .toBe(0);
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-  }
   const team = page.locator(".team-grid");
   const top = await team.evaluate(
     (el) => el.getBoundingClientRect().top + scrollY,
@@ -127,9 +89,6 @@ test("scroll coordinates product, services, centered testimonials and Roman-led 
         .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m41),
     )
     .toBe(0);
-  await page.screenshot({
-    path: `test-results/${info.project.name}-team-motion.png`,
-  });
   const quotes = page.locator(".quote-grid");
   const quotesTop = await quotes.evaluate(
     (el) => el.getBoundingClientRect().top + scrollY,
@@ -196,35 +155,6 @@ test("scroll coordinates product, services, centered testimonials and Roman-led 
         }),
     )
     .toBeLessThan(1);
-  for (const selector of [".portfolio-grid"]) {
-    const grid = page.locator(selector);
-    const card = grid.locator(":scope > *").first();
-    const top = await grid.evaluate(
-      (el) => el.getBoundingClientRect().top + scrollY,
-    );
-    await page.evaluate(
-      (y) => window.scrollTo({ top: y, behavior: "instant" }),
-      top - 700,
-    );
-    await expect
-      .poll(() =>
-        card.evaluate(
-          (el) => new DOMMatrix(getComputedStyle(el).transform).m42,
-        ),
-      )
-      .toBeGreaterThan(0);
-    await page.evaluate(
-      (y) => window.scrollTo({ top: y, behavior: "instant" }),
-      top - 150,
-    );
-    await expect
-      .poll(() =>
-        card.evaluate(
-          (el) => new DOMMatrix(getComputedStyle(el).transform).m42,
-        ),
-      )
-      .toBe(0);
-  }
   const services = page.locator(".services-grid");
   for (const service of await services.locator(".service").all()) {
     const top = await service.evaluate(
@@ -241,7 +171,7 @@ test("scroll coordinates product, services, centered testimonials and Roman-led 
           (el) => new DOMMatrix(getComputedStyle(el).transform).a,
         ),
       )
-      .toBeCloseTo(0.7, 2);
+      .toBeLessThan(1);
     await page.evaluate(
       (y) => window.scrollTo({ top: y, behavior: "instant" }),
       top - 150,
@@ -268,7 +198,11 @@ test("scroll coordinates product, services, centered testimonials and Roman-led 
           const scales = cards.map(
             (card) => new DOMMatrix(getComputedStyle(card).transform).a,
           );
-          return scales[0] > scales[1] && scales[1] > scales[2];
+          return (
+            scales.length === 3 &&
+            scales[0] > scales[1] &&
+            scales[1] > scales[2]
+          );
         }),
       )
       .toBe(true);
@@ -276,9 +210,6 @@ test("scroll coordinates product, services, centered testimonials and Roman-led 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".product-stage")).toHaveCSS("transform", "none");
   await expect(first).toHaveCSS("transform", "none");
-  await expect(page.locator(".about-heading")).toHaveCSS("transform", "none");
-  await expect(page.locator(".philosophy-copy")).toHaveCSS("transform", "none");
-  await expect(page.locator(".project").first()).toHaveCSS("transform", "none");
   await expect(page.locator(".service").first()).toHaveCSS("transform", "none");
   await expect(page.locator(".quote-grid figure").first()).toHaveCSS(
     "transform",

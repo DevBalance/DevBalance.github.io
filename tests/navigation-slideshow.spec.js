@@ -4,11 +4,11 @@ test("navigation lands on expanded content below the header", async ({
   page,
 }, info) => {
   await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
   for (const [id, label] of [
     ["services", "Services"],
     ["team", "Team"],
-    ["portfolio", "Portfolio"],
-    ["omnidoc", "omniDoc"],
+    ["omnidoc", "Products"],
   ]) {
     if (info.project.name === "mobile")
       await page.getByRole("button", { name: "Open navigation" }).click();
@@ -47,35 +47,32 @@ test("navigation lands on expanded content below the header", async ({
   }
 });
 
-test("screenshots loop slowly, pause, stop on manual selection and respect reduced motion", async ({
+test("product images change only through the ordered tabs", async ({
   page,
 }) => {
   await page.clock.install();
   await page.goto("/");
-  await page.getByRole("link", { name: /Meet omniDoc/ }).click();
-  const stage = page.locator(".product-stage");
-  const image = page.locator(".screenshot-button img");
-  await expect(stage).toHaveAttribute("data-slideshow-running", "true");
-  await expect
-    .poll(() =>
-      stage.evaluate((el) => Math.abs(el.getBoundingClientRect().top - 120)),
-    )
-    .toBeLessThan(3);
-  for (const file of ["answers", "search", "workspace"]) {
-    await page.clock.fastForward(9100);
-    await expect(image).toHaveAttribute("src", `/screenshots/${file}.png`);
+  const image = page.locator(".product-screenshot");
+  await expect(page.locator(".shot-tabs .title-3")).toHaveText([
+    "Your workspace",
+    "Answer with sources",
+    "Document search",
+  ]);
+  await expect(
+    page.locator(".stage-bar button, .product-stage button, dialog"),
+  ).toHaveCount(0);
+  await expect(image).toHaveAttribute("src", "/screenshots/workspace-en.png");
+  for (const [label, file] of [
+    ["Your workspace", "workspace"],
+    ["Answer with sources", "answers"],
+    ["Document search", "search"],
+  ]) {
+    await page.getByRole("button", { name: new RegExp(label) }).click();
+    await image.evaluate((el) => el.decode());
+    await page.clock.fastForward(18000);
+    await expect(image).toHaveAttribute(
+      "src",
+      "/screenshots/" + file + "-en.png",
+    );
   }
-  await page
-    .getByRole("button", { name: "Pause screenshot slideshow" })
-    .click();
-  await page.clock.fastForward(18000);
-  await expect(image).toHaveAttribute("src", "/screenshots/workspace.png");
-  await page.getByRole("button", { name: "Play screenshot slideshow" }).click();
-  await page.getByRole("button", { name: /Hledání v dokumentech/ }).click();
-  await expect(stage).toHaveAttribute("data-slideshow-running", "false");
-  await page.clock.fastForward(18000);
-  await expect(image).toHaveAttribute("src", "/screenshots/search.png");
-  await page.getByRole("button", { name: "Play screenshot slideshow" }).click();
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(stage).toHaveAttribute("data-slideshow-running", "false");
 });
