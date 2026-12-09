@@ -1,6 +1,6 @@
 # DevBalance
 
-React + Vite + Tailwind migration on `dev`. No deployment has been performed.
+React + Vite + Tailwind website, deployed from `main` through GitHub Actions.
 
 Run `npm ci`, `npm run dev` (Node 22). Build with `npm run build`; preview with `npm run preview`. With preview running, run `npm test` for desktop/mobile Playwright and axe accessibility checks (installed Chrome required).
 
@@ -12,6 +12,6 @@ The product gallery uses supplied English application screenshots, selected manu
 
 ## GitHub Pages
 
-Production currently publishes the root of `main`. Before merging this migration, switch Pages to GitHub Actions and configure the official Pages workflow to build with `npm ci` and `npm run build`, then upload and deploy `dist/`. Node 22 and base `/` support the custom domain and organization github.io URL. `public/CNAME` preserves the domain. No deployment workflow is enabled by this change.
+Pages uses GitHub Actions (`.github/workflows/deploy.yml`). Every push to `main` installs dependencies with `npm ci`, builds with `npm run build`, and deploys only `dist/`. Node 22 and base `/` support the custom domain and organization github.io URL. `public/CNAME` preserves the domain. Do not publish the repository root: its `index.html` references JSX source that requires the Vite build. For local checks, use `npm run preview` rather than opening HTML through `file://`.
 
 Legacy template attribution remains on the preserved product/guide pages. No analytics or new cookies are introduced. Legal policy copy was not supplied and has not been invented.
