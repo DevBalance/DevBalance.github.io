@@ -7,32 +7,28 @@
   "hero": {
     "headline": "Your partner for AI Applications and AI Transformation Advisory.",
     "supporting": "We help organizations identify where AI creates real value, build the right solutions and navigate transformation — balancing human expertise with the capabilities of artificial intelligence.",
-    "slogan": "Development with a sense of Balance.",
+    "slogan": "Development with a sense of balance.",
     "cta_primary": "Let's talk",
     "cta_secondary": "Our services"
   },
-  "philosophy": {
-    "heading": "AI where it makes sense.",
-    "description": "We believe successful AI transformation is not about using AI everywhere. It is about understanding where technology creates meaningful value, where human expertise matters most, and how the two can work together. Our role is to help organizations find that balance and turn it into lasting business value.",
-    "principles": [
-      {
-        "title": "Human–AI Balance",
-        "description": "Finding the right balance between human expertise and artificial intelligence."
-      },
-      {
-        "title": "Value-driven AI",
-        "description": "Adopting AI based on meaningful business value, not technological trends."
-      },
-      {
-        "title": "Structured Adoption",
-        "description": "Making AI adoption controlled, effective, measurable and scalable."
-      },
-      {
-        "title": "Technology Independence",
-        "description": "Selecting technologies according to customer needs, not vendor preferences."
-      }
-    ]
-  },
+  "principles": [
+    {
+      "title": "Human–AI Balance",
+      "description": "Finding the right balance between human expertise and artificial intelligence."
+    },
+    {
+      "title": "Value-driven AI",
+      "description": "Adopting AI based on meaningful business value, not technological trends."
+    },
+    {
+      "title": "Structured Adoption",
+      "description": "Making AI adoption controlled, effective, measurable and scalable."
+    },
+    {
+      "title": "Technology Independence",
+      "description": "Selecting technologies according to customer needs, not vendor preferences."
+    }
+  ],
   "services": [
     {
       "id": "ai-applications",
@@ -118,7 +114,7 @@
     }
   ],
   "omnidoc_featured": {
-    "heading": "omniDoc. — Enterprise Knowledge AI",
+    "heading": "omniDoc.",
     "description": "omniDoc. helps organizations turn their documents and internal knowledge into an accessible, AI-powered knowledge resource. It enables professionals to find relevant information, explore organizational knowledge and work more effectively with enterprise documents.",
     "cta": "Discover omniDoc."
   },
@@ -160,26 +156,6 @@
       "technologies": "Microsoft 365, change management, training"
     }
   ],
-  "testimonials": [
-    {
-      "name": "Tomáš Martinek",
-      "role": "Project Manager, Šmídl Provozní Holding s.r.o.",
-      "image": "assets/img/testimonials/Tomas-Martinek-SMIDL.jpg",
-      "text": "Our cooperation with Roman has brought us a clearly defined Teams structure corresponding to our organization, the design of Copilot Agents for working with internal documents, and the automation of accounting processes using Power Automate. As a result, we have made significant progress towards more efficient use of Microsoft 365 in practice."
-    },
-    {
-      "name": "Václav Čepelák",
-      "role": "Senior Manager, BDO Legal",
-      "image": "assets/img/testimonials/Vaclav-Cepelak-BDO.jpg",
-      "text": "Roman's expertise in Microsoft 365 and business process optimization has been invaluable. The insights and strategic direction he provided have helped us establish clearer processes and significantly improve our operational efficiency. His practical, results-oriented approach is exactly what we needed."
-    },
-    {
-      "name": "Miroslav Prokešo",
-      "role": "Manager, AgoraPlus",
-      "image": "assets/img/testimonials/Miroslav-Prokes-AGORAPLUS.jpg",
-      "text": "Working with the DevBalance team on our data analytics implementation was a great experience. They understood our business requirements, provided practical solutions, and delivered results that made a real difference. Their attention to detail and commitment to quality are impressive."
-    }
-  ],
   "team": [
     {
       "name": "Roman Kalous",
@@ -216,7 +192,7 @@
     }
   ],
   "contact": {
-    "heading": "Let's talk about your business.",
+    "heading": "Let's talk about your AI journey.",
     "description": "Whether you are exploring your first AI opportunities or looking to scale AI adoption across your organization, we would be happy to discuss your needs.",
     "cta": "Write to us or give us a call.",
     "primary_contact": {

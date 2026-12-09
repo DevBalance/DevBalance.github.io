@@ -11,7 +11,6 @@ import "@fontsource/manrope/latin-ext-500.css";
 import "@fontsource/manrope/latin-ext-600.css";
 import content from "./content.json";
 import "./style.css";
-import { useScrollMotion } from "./useScrollMotion";
 
 const contactEmail = "roman.kalous@devbal.com";
 const contactPhone = "+420 605 534 011";
@@ -31,7 +30,8 @@ function App() {
   const portfolioGrid = useRef(null);
   const teamGrid = useRef(null);
 
-  useScrollMotion(servicesGrid, portfolioGrid, teamGrid);
+  // Scroll motion animations - commenting out for now as structure changed
+  // useScrollMotion(servicesGrid, portfolioGrid, teamGrid);
 
   useEffect(() => {
     if (menu) mobileNav.current?.querySelector("a")?.focus();
@@ -182,25 +182,6 @@ function App() {
           />
         </section>
 
-        {/* PHILOSOPHY SECTION */}
-        <section className="philosophy shell">
-          <div className="section-header">
-            <Label>{content.philosophy.heading}</Label>
-            <h2 className="heading-2">{content.philosophy.heading}</h2>
-          </div>
-          <p className="body-3 reveal">
-            {content.philosophy.description}
-          </p>
-          <div className="principles-grid" ref={servicesGrid}>
-            {content.philosophy.principles.map((principle, i) => (
-              <div key={i} className="principle-card reveal">
-                <h3 className="title-1">{principle.title}</h3>
-                <p className="body-3">{principle.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* SERVICES SECTION */}
         <section id="services" className="services shell">
           <div className="section-header">
@@ -221,26 +202,6 @@ function App() {
                     <li className="caption-2">• And more...</li>
                   )}
                 </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* HOW WE WORK SECTION */}
-        <section className="how-we-work shell">
-          <div className="section-header">
-            <Label>Our Approach</Label>
-            <h2 className="heading-2">How We Work</h2>
-          </div>
-          <p className="body-3 section-intro">
-            We approach each engagement as a flexible partnership. You can engage us at any stage of your AI journey.
-          </p>
-          <div className="how-we-work-grid">
-            {content.how_we_work.map((step, i) => (
-              <div key={i} className="how-step reveal">
-                <div className="step-number heading-2">{step.number}</div>
-                <h3 className="title-1">{step.title}</h3>
-                <p className="body-3">{step.description}</p>
               </div>
             ))}
           </div>
@@ -270,7 +231,7 @@ function App() {
         {/* PORTFOLIO SECTION */}
         <section id="portfolio" className="portfolio shell">
           <div className="section-header">
-            <Label>Success Stories</Label>
+            <Label>Our Work</Label>
             <h2 className="heading-2">Our Work</h2>
           </div>
           <div className="portfolio-grid" ref={portfolioGrid}>
@@ -294,32 +255,6 @@ function App() {
                     </div>
                   </div>
                 </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* TESTIMONIALS SECTION */}
-        <section className="testimonials shell">
-          <div className="section-header">
-            <Label>What Our Clients Say</Label>
-            <h2 className="heading-2">Client Testimonials</h2>
-          </div>
-          <div className="testimonials-grid">
-            {content.testimonials.map((testimonial, i) => (
-              <article key={i} className="testimonial-card reveal">
-                <img 
-                  src={testimonial.image} 
-                  alt={testimonial.name}
-                  className="testimonial-image"
-                />
-                <blockquote className="body-3">
-                  "{testimonial.text}"
-                </blockquote>
-                <footer>
-                  <p className="title-1">{testimonial.name}</p>
-                  <p className="caption-2">{testimonial.role}</p>
-                </footer>
               </article>
             ))}
           </div>

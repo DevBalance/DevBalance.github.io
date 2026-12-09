@@ -188,6 +188,7 @@ footer a:hover {
   text-align: center;
   padding-top: 64px;
   padding-bottom: 48px;
+  position: relative;
 }
 .product-pill {
   display: inline-flex;
@@ -220,9 +221,21 @@ footer a:hover {
   background: linear-gradient(110deg, #111, #626262);
   background-clip: text;
   color: transparent;
+  word-spacing: 9999px;
 }
 .hero h1 span {
   color: #bc5100;
+}
+.hero-image {
+  position: absolute;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 450px;
+  height: auto;
+  opacity: 0.5;
+  pointer-events: none;
+  mix-blend-mode: multiply;
 }
 .hero-translation {
   color: var(--muted);
@@ -751,6 +764,9 @@ footer {
     margin-top: 0;
     margin-bottom: 16px;
   }
+  .hero-image {
+    display: none;
+  }
   .hero-translation {
     font-size: 16px;
     line-height: 24px;
@@ -952,7 +968,7 @@ footer {
 }
 
 .service-card {
-  padding: 32px;
+  padding: 48px;
   border: 1px solid var(--line);
   border-radius: 8px;
 }
@@ -960,8 +976,14 @@ footer {
 .service-subtitle {
   color: var(--orange);
   font-weight: 600;
-  margin-top: 12px;
-  margin-bottom: 12px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.service-card .body-3 {
+  font-size: 17px;
+  line-height: 1.8;
 }
 
 .service-areas {
